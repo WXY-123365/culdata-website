@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>服务体系 - CulData</title>
+<style>
+/* 全局重置，强制统一样式，解决紫色下划线 */
+*{margin:0;padding:0;box-sizing:border-box;font-family:"PingFang SC","Microsoft YaHei",sans-serif}
+:root{--main:#1F2937;--blue:#2563EB;--light:#F3F4F6;--dark:#111827}
+
+/* 导航栏（强制生效，覆盖浏览器默认样式） */
+.header{position:fixed;width:100%;top:0;background:#fff !important;box-shadow:0 2px 12px rgba(0,0,0,0.08) !important;z-index:999}
+.nav{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:18px 24px}
+.logo{font-size:24px;font-weight:700;color:var(--blue)}
+.menu{display:flex;list-style:none;gap:32px;margin:0;padding:0}
+.menu a{color:var(--main) !important;text-decoration:none !important;font-weight:500;transition:0.3s;border-bottom:none !important}
+.menu a:hover{color:var(--blue) !important}
+
+.wrap{margin-top:90px;padding:70px 24px;max-width:1200px;margin:auto}
+h1{font-size:38px;margin-bottom:50px;color:var(--main)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:32px}
+.item{background:var(--light);padding:36px;border-radius:14px;transition:0.3s}
+.item:hover{transform:translateY(-6px);box-shadow:0 10px 20px rgba(0,0,0,0.06)}
+.item h3{color:var(--blue);margin-bottom:16px;font-size:22px}
+.item p{line-height:1.8;color:#4B5563}
+
+.footer{background:var(--dark);color:#fff;text-align:center;padding:50px 24px}
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="nav">
+    <div class="logo">CulData</div>
+    <ul class="menu">
+      <li><a href="index.html">首页</a></li>
+      <li><a href="about.html">关于我们</a></li>
+      <li><a href="service.html">服务体系</a></li>
+      <li><a href="case.html">案例中心</a></li>
+      <li><a href="team.html">团队介绍</a></li>
+      <li><a href="contact.html">联系我们</a></li>
+    </ul>
+  </div>
+</div>
+<div class="wrap">
+  <h1>服务体系</h1>
+  <div class="grid">
+    <div class="item"><h3>文化数据解码服务</h3><p>数据采集、清洗、NLP分析、知识图谱构建、用户画像分析、文化元素关键词库搭建</p></div>
+    <div class="item"><h3>文化内容激活服务</h3><p>定制化短视频、H5、图文、可视化图谱、传播策略、年轻化内容创作</p></div>
+    <div class="item"><h3>数据工具授权服务</h3><p>文化元素图谱、关键词库、轻量化数据平台授权使用，年度订阅模式</p></div>
+    <div class="item"><h3>数字化文旅合作</h3><p>文旅项目全案策划、落地执行、运营分成、长期技术维护与升级</p></div>
+  </div>
+</div>
+<div class="footer">
+  <p>© 2026 CulData 数据赋能文化创新创业项目</p>
+</div>
+</body>
+</html>

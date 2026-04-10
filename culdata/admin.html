@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>管理后台 - CulData</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:"PingFang SC","Microsoft YaHei",sans-serif}
+:root{--main:#1F2937;--blue:#2563EB;--light:#F3F4F6;--dark:#111827}
+body{background:var(--light);padding:40px}
+.container{max-width:1000px;margin:0 auto;background:#fff;padding:30px;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,0.05)}
+h1{color:var(--blue);margin-bottom:30px}
+.item{padding:20px;border-bottom:1px solid #eee}
+.item p{margin:8px 0;color:#333}
+.empty{text-align:center;color:#999;padding:40px}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>客户咨询列表</h1>
+  <div id="list"></div>
+</div>
+
+<script>
+// 从本地存储读取数据
+const list = document.getElementById('list');
+const messages = JSON.parse(localStorage.getItem('culdata_messages')) || [];
+
+if(messages.length === 0){
+  list.innerHTML = '<div class="empty">暂无咨询消息</div>';
+}else{
+  messages.forEach((msg, index) => {
+    const item = document.createElement('div');
+    item.className = 'item';
+    item.innerHTML = `
+      <h3>咨询 #${index+1}</h3>
+      <p><strong>姓名：</strong>${msg.name}</p>
+      <p><strong>电话：</strong>${msg.phone}</p>
+      <p><strong>公司：</strong>${msg.company || '无'}</p>
+      <p><strong>需求：</strong>${msg.content}</p>
+      <p><strong>时间：</strong>${new Date(msg.time).toLocaleString()}</p>
+    `;
+    list.appendChild(item);
+  });
+}
+</script>
+</body>
+</html>
